@@ -1,0 +1,8 @@
+# MacOS
+.DS_Store
+
+# Development
+hadoop
+.venv
+hdfs
+logs
