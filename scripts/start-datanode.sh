@@ -18,12 +18,6 @@ while [ $elapsed -lt $timeout ]; do
     elapsed=$((elapsed + 10))
 done
 
-# if [ ! -f /tmp/namenode-formatted ]; then
-#     echo "Formatting NameNode..."
-#     $HADOOP_HOME/bin/hdfs namenode -format -force
-#     touch /tmp/namenode-formatted
-# fi
-
 echo "Starting DataNode..."
 $HADOOP_HOME/bin/hdfs --daemon start datanode
 
