@@ -1,0 +1,80 @@
+services:
+  namenode:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    image: my_hadoop_common:latest
+    container_name: namenode
+    hostname: namenode
+    user: "hadoop:hadoop"
+    tty: true
+    volumes:
+      - ./mount/hdfs/namenode:/home/hadoop/hdfs/name
+      - ./mount/hdfs/tmp:/home/hadoop/hdfs/tmp
+      - ./mount/logs/namenode:/usr/local/hadoop/logs
+      - ./config/hadoop:/usr/local/hadoop/etc/hadoop
+      - ./mount/mapreduce:/home/hadoop/mapreduce
+    ports:
+      - "9870:9870"
+      - "8088:8088"
+      - "19888:19888"
+    expose:
+      - "10020"
+      - "9000"  
+      - "8030" 
+      - "8031" 
+      - "8032" 
+      - "8033"
+    networks:
+      - hadoop-network
+    entrypoint: ["./scripts/start-namenode.sh"]
+    
+  datanode1:
+    image: my_hadoop_common:latest
+    container_name: datanode1
+    hostname: datanode1
+    tty: true
+    user: "hadoop:hadoop"
+    volumes:
+        - ./mount/hdfs/datanode1:/home/hadoop/hdfs/data
+        - ./mount/logs/datanode1:/usr/local/hadoop/logs
+        - ./config/hadoop:/usr/local/hadoop/etc/hadoop
+    depends_on:
+        - namenode
+    expose:
+        - "9867" 
+        - "9864" 
+        - "8040" 
+        - "8042"
+    networks:
+        - hadoop-network
+    entrypoint: ["./scripts/start-datanode.sh"]
+        
+  datanode2:
+    image: my_hadoop_common:latest
+    container_name: datanode2
+    hostname: datanode2
+    tty: true
+    user: "hadoop:hadoop"
+    volumes:
+        - ./mount/hdfs/datanode2:/home/hadoop/hdfs/data
+        - ./mount/logs/datanode2:/usr/local/hadoop/logs
+        - ./config/hadoop:/usr/local/hadoop/etc/hadoop
+    depends_on:
+        - namenode
+    expose:
+        - "9867" 
+        - "9864" 
+        - "8040" 
+        - "8042"
+    networks:
+        - hadoop-network
+    entrypoint: ["./scripts/start-datanode.sh"]
+        
+networks:
+  hadoop-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16
+    
